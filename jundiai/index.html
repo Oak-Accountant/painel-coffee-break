@@ -207,7 +207,7 @@ const STATUS = [["entra", "Entra na regra"], ["conferir", "Conferir"], ["fora", 
 const ROT = Object.fromEntries(STATUS);
 let L = [], MARGEM = 0.2;
 const aberta = (o) => new Date(o.enc) > agora;
-const invest = (o) => o.itens.filter((i) => i.cotar === "Cotar").reduce((s, i) => s + i.q * (i.custo + (i.fu || 0)), 0);
+const invest = (o) => o.itens.filter((i) => i.cotar === "Cotar").reduce((s, i) => s + i.q * i.custo, 0);
 
 function prazoTxt(o) {
   const ms = new Date(o.enc) - agora;
