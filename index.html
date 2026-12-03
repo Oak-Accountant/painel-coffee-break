@@ -10,9 +10,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
 /* Layout: mesmo catálogo do painel de Natal, só que para coffee break, buffet e kit lanche.
-   Filtros à esquerda (no celular, no topo e recolhíveis); fichas com prazo, valor, distância de Itapeva e de Curitiba.
+   Filtros à esquerda (no celular, no topo e recolhíveis); fichas com prazo, valor e distância de Itapeva, separadas por estado.
    Paleta da Duarte Carvalho Consultoria (azul-marinho) com caramelo de café no lugar do dourado;
-   verde-pinheiro marca a região de Itapeva e azul-petróleo a região de Curitiba. */
+   verde-pinheiro marca a região de Itapeva; Itapeva é o único ponto de saída. */
 :root {
   --papel: #f5f4f1;
   --ficha: #ffffff;
@@ -123,6 +123,9 @@ button { font: inherit; cursor: pointer; }
 .cidade-sel { display: inline-flex; align-items: center; gap: 6px; background: var(--marinho-claro); border: 1px solid var(--marinho); border-radius: 999px; padding: 2px 4px 2px 12px; font-size: 0.9rem; font-weight: 600; }
 .cidade-sel button { background: none; border: 0; color: var(--tinta-2); font-size: 1rem; line-height: 1; padding: 2px 6px; }
 .lista { display: grid; gap: 10px; margin-top: 12px; }
+.uf-tit { margin: 14px 0 0; font: 600 1.15rem var(--f-display); display: flex; align-items: baseline; gap: 10px; border-bottom: 2px solid var(--linha); padding-bottom: 4px; }
+.uf-tit:first-child { margin-top: 0; }
+.uf-tit small { font: 400 0.9rem var(--f-texto); color: var(--tinta-2); }
 
 .ficha { background: var(--ficha); border: 1px solid var(--linha); border-radius: 10px; padding: 14px 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 18px; }
 .ficha.alvo { border-color: var(--cafe); box-shadow: inset 4px 0 0 var(--cafe); }
@@ -214,7 +217,7 @@ details.mais summary { cursor: pointer; font-size: 0.88rem; font-weight: 600; co
   <header>
     <div class="marca"><div class="selo" aria-hidden="true">DC</div><div>Preparado por <b>Duarte Carvalho Consultoria</b> para <b>Mariana Durães Gastronomia</b> (Itapeva/SP) · <span id="coleta">PNCP</span></div></div>
     <h1>Coffee break nas Prefeituras: licitações de <em>coffee break, buffet e lanches</em> perto de Itapeva</h1>
-    <p class="sub">Licitações com proposta aberta em SP e no PR até 300 km de Itapeva, que é o ponto de saída de todas as distâncias. As da região de Curitiba também aparecem (dá para esconder nos filtros), mas Curitiba não conta como ponto de saída. Cada ficha traz prazo, valor, itens com preço máximo e a distância de Itapeva. Dá para ligar também as compras de 2026 já feitas, para ver por quanto saíram.</p>
+    <p class="sub">Licitações com proposta aberta em São Paulo e no Paraná até 300 km de Itapeva, que é o ponto de saída de todas as distâncias, separadas por estado. Cada ficha traz prazo, valor, itens com preço máximo e a distância de Itapeva. Dá para ligar também as compras de 2026 já feitas, para ver por quanto saíram.</p>
     <div class="placar" id="placar"></div>
   </header>
 
@@ -229,7 +232,10 @@ details.mais summary { cursor: pointer; font-size: 0.88rem; font-weight: 600; co
         <div class="campo">
           <span class="rot">Região</span>
           <div class="chips" id="f-reg"></div>
-          <label class="check"><input type="checkbox" id="f-ctb" checked> Mostrar as licitações da região de Curitiba <small id="f-ctb-n"></small></label>
+        </div>
+        <div class="campo">
+          <span class="rot">Estado</span>
+          <div class="chips" id="f-uf"></div>
         </div>
         <div class="campo">
           <label for="f-km">Distância de Itapeva (ponto de saída)</label>
@@ -286,7 +292,6 @@ details.mais summary { cursor: pointer; font-size: 0.88rem; font-weight: 600; co
           <div class="zoom">
             <button type="button" data-z="tudo">SP e PR</button>
             <button type="button" data-z="itapeva">Itapeva</button>
-            <button type="button" data-z="curitiba">Curitiba</button>
             <button type="button" data-z="+" aria-label="Aproximar">+</button>
             <button type="button" data-z="-" aria-label="Afastar">−</button>
           </div>
@@ -298,7 +303,7 @@ details.mais summary { cursor: pointer; font-size: 0.88rem; font-weight: 600; co
           <div class="cartao"><h4>Mais perto de Itapeva</h4><ol class="ranking" id="ranking"></ol></div>
         </div>
       </div>
-      <p class="nota" id="nota-fonte">Fonte: Portal Nacional de Contratações Públicas (PNCP), busca de licitações com proposta aberta em SP e no PR feita em 25/11/2026 à noite (em 26/11 a busca do PNCP estava fora do ar). Itens, preços máximos e documentos (edital, termo de referência e anexos) tirados da API do PNCP em 26/11/2026; os documentos abrem direto no PNCP. As compras já feitas vêm dos dados abertos do Compras.gov (SP de janeiro a novembro de 2026, PR de agosto a novembro), que trazem só parte das prefeituras. Distâncias em linha reta, aproximadas; a estrada é maior. Ficaram de fora refeição diária, marmitex, buffet infantil e merenda. Antes de decidir, leia o edital: habilitação, cardápio, prazo de entrega e forma de pagamento estão lá.</p>
+      <p class="nota" id="nota-fonte">Fonte: Portal Nacional de Contratações Públicas (PNCP), busca de licitações com proposta aberta em SP e no PR (data e hora no topo da página). Itens, preços máximos e documentos (edital, termo de referência e anexos) vêm da API do PNCP; os documentos abrem direto no PNCP. As compras já feitas vêm dos dados abertos do Compras.gov (SP de janeiro a novembro de 2026, PR de agosto a novembro), que trazem só parte das prefeituras. Distâncias em linha reta a partir de Itapeva, aproximadas; a estrada é maior. Ficaram de fora refeição diária, marmitex, buffet infantil e merenda. Antes de decidir, leia o edital: habilitação, cardápio, prazo de entrega e forma de pagamento estão lá.</p>
     </main>
   </div>
 </div>
@@ -313,9 +318,8 @@ const brlCurto = (c) => c >= 100000000 ? "R$ " + (c / 100000000).toLocaleString(
 const num = (s) => { const n = Number(s); return Number.isFinite(n) ? n : null; };
 const agora = new Date();
 const REGIOES = [["itapeva", "Itapeva e região"], ["outras", "Outras cidades"]];
-const verCtb = () => $("f-ctb").checked;
-const naVista = (o) => o.regiao !== "curitiba" || verCtb();
-let L = [], MAPA = null, ITAPEVA = null, CURITIBA = null, cidadeSel = null, vb = null, paths = [];
+const UFS = [["SP", "São Paulo"], ["PR", "Paraná"]];
+let L = [], MAPA = null, ITAPEVA = null, cidadeSel = null, vb = null, paths = [];
 const ehHist = (o) => o.grupo === "historico";
 const aberta = (o) => !ehHist(o) && new Date(o.enc) > agora;
 
@@ -338,7 +342,9 @@ async function carregar() {
   try {
     const [r1, r2] = await Promise.all([fetch("licitacoes.json", { cache: "no-cache" }), fetch("mapa_sp_pr.json")]);
     const d = await r1.json(); MAPA = await r2.json();
-    L = [].concat(d.licitacoes || []); ITAPEVA = d.itapeva; CURITIBA = d.curitiba;
+    // Itapeva é o único ponto de saída: região = até 150 km de Itapeva, qualquer que seja o estado
+    L = [].concat(d.licitacoes || []).filter((o) => o.km != null && o.km <= 300); ITAPEVA = d.itapeva;
+    L.forEach((o) => { o.regiao = o.km <= 150 ? "itapeva" : "outras"; });
     // o arquivo diário às vezes traz um documento ou item só como objeto, não como lista
     L.forEach((o) => { o.docs = [].concat(o.docs || []); o.itens = [].concat(o.itens || []); });
     const g = new Date(d.gerado_em);
@@ -355,29 +361,25 @@ function chips(el, campo, valores, rotulos) {
 }
 function preencher() {
   chips($("f-reg"), "regiao", REGIOES.map((r) => r[0]), REGIOES.map((r) => r[1]));
+  chips($("f-uf"), "uf", UFS.map((u) => u[0]), UFS.map((u) => u[1]));
   chips($("f-tipos"), "tipo", ["Coffee break / buffet", "Kit lanche e lanches"]);
   const vivos = L.filter((o) => !ehHist(o));
   const plats = [...new Set(L.map((o) => o.plataforma))].sort((a, b) => vivos.filter((o) => o.plataforma === b).length - vivos.filter((o) => o.plataforma === a).length);
   chips($("f-plat"), "plataforma", plats);
-  $("f-ctb-n").textContent = vivos.filter((o) => o.regiao === "curitiba").length;
 }
 function marcados(id) { return [...$(id).querySelectorAll("input:checked")].map((i) => i.value); }
 
 function filtros() {
   const q = semAcento($("f-busca").value.trim());
   const km = +$("f-km").value;
-  const regs = marcados("f-reg"), tipos = marcados("f-tipos"), plats = marcados("f-plat");
+  const ufs = marcados("f-uf"), regs = marcados("f-reg"), tipos = marcados("f-tipos"), plats = marcados("f-plat");
   const vmin = num($("f-vmin").value), vmax = num($("f-vmax").value);
   const soAbertas = $("f-abertas").checked, hist = $("f-hist").checked;
   return (o) => {
     if (ehHist(o) && !hist) return false;
     if (q && !semAcento(o.mun + " " + o.orgao + " " + o.objeto).includes(q)) return false;
-    // Curitiba não é ponto de saída: as da região dela entram ou saem só pela opção "Mostrar as licitações da região de Curitiba"
-    if (o.regiao === "curitiba") { if (!verCtb()) return false; }
-    else {
-      if (!regs.includes(o.regiao)) return false;
-      if (km < 300 && o.km > km) return false;
-    }
+    if (!ufs.includes(o.uf) || !regs.includes(o.regiao)) return false;
+    if (km < 300 && o.km > km) return false;
     if (!tipos.includes(o.tipo) || !plats.includes(o.plataforma)) return false;
     if ($("f-vmin").value && (o.valor == null || o.valor < vmin * 100)) return false;
     if ($("f-vmax").value && (o.valor == null || o.valor > vmax * 100)) return false;
@@ -387,16 +389,16 @@ function filtros() {
 }
 
 function placar() {
-  const ab = L.filter((o) => aberta(o) && naVista(o));
+  const ab = L.filter(aberta);
   const soma = ab.reduce((s, o) => s + (o.valor || 0), 0);
-  const ita = ab.filter((o) => o.regiao === "itapeva"), ctb = ab.filter((o) => o.regiao === "curitiba");
+  const ita = ab.filter((o) => o.regiao === "itapeva"), sp = ab.filter((o) => o.uf === "SP"), pr = ab.filter((o) => o.uf === "PR");
   const prox = ab.slice().sort((a, b) => a.enc.localeCompare(b.enc))[0];
   const cb = ab.filter((o) => o.tipo === "Coffee break / buffet").length;
   $("placar").innerHTML = `
     <div class="num"><span>Abertas</span><b>${ab.length}</b><small>${cb} de coffee break ou buffet${prox ? " · a próxima fecha em " + esc(prox.mun) + ", " + fmtQuando(prox) : ""}</small></div>
     <div class="num"><span>Valor estimado somado</span><b>${brlCurto(soma)}</b><small>${ab.filter((o) => o.valor == null).length} com valor sigiloso</small></div>
     <div class="num ita"><span>Itapeva e região (até 150 km)</span><b>${ita.length}</b><small>${ita.length ? brlCurto(ita.reduce((s, o) => s + (o.valor || 0), 0)) : "nenhuma aberta"}</small></div>
-    <div class="num ctb"><span>Região de Curitiba (não é ponto de saída)</span><b>${verCtb() ? ctb.length : "—"}</b><small>${!verCtb() ? "escondidas nos filtros" : ctb.length ? brlCurto(ctb.reduce((s, o) => s + (o.valor || 0), 0)) : "nenhuma aberta"}</small></div>`;
+    <div class="num"><span>Por estado</span><b>SP ${sp.length} · PR ${pr.length}</b><small>${brlCurto(sp.reduce((s, o) => s + (o.valor || 0), 0))} em SP · ${brlCurto(pr.reduce((s, o) => s + (o.valor || 0), 0))} no PR</small></div>`;
 }
 
 const ORDEM = {
@@ -413,7 +415,6 @@ function ficha(o) {
   const tags = [];
   if (o.grupo === "alvo") tags.push(`<span class="alv">Pedido do cliente</span>`);
   if (o.regiao === "itapeva") tags.push(`<span class="reg">Região de Itapeva</span>`);
-  if (o.regiao === "curitiba") tags.push(`<span class="ctb">Região de Curitiba</span>`);
   tags.push(`<span>${esc(o.tipo)}</span>`, `<span>${esc(o.modalidade)}</span>`, `<span>${esc(o.plataforma)}</span>`);
   if (o.itens.length) tags.push(`<span>${o.itens.length} ${o.itens.length === 1 ? "item" : "itens"}</span>`);
   const itens = o.itens.length ? `
@@ -466,12 +467,12 @@ function aplicar() {
   placar();
   const lista = (cidadeSel != null ? base.filter((o) => o.map === cidadeSel) : base).sort(ORDEM[$("f-ordem").value] || ORDEM.prazo);
   const km = +$("f-km").value;
-  $("f-km-v").textContent = "até " + km + " km" + (verCtb() ? " (a região de Curitiba aparece à parte)" : "");
+  $("f-km-v").textContent = "até " + km + " km";
   const nAb = lista.filter(aberta).length, nH = lista.filter(ehHist).length;
   $("conta").innerHTML = `${lista.length} ${lista.length === 1 ? "licitação" : "licitações"} <small>${nAb} abertas${nH ? " · " + nH + " já feitas" : ""}</small>`;
   $("cidade-sel").hidden = cidadeSel == null;
   if (cidadeSel != null) $("cidade-nome").textContent = MAPA.m[cidadeSel][0] + "/" + MAPA.m[cidadeSel][4];
-  $("lista").innerHTML = lista.length ? lista.map(ficha).join("") : `<div class="vazio">Nenhuma licitação com esses filtros. Tente aumentar a distância, marcar outras regiões ou mostrar as encerradas.</div>`;
+  $("lista").innerHTML = lista.length ? UFS.map(([uf, nome]) => { const g = lista.filter((o) => o.uf === uf); return g.length ? `<h3 class="uf-tit">${nome} <small>${g.length} ${g.length === 1 ? "licitação" : "licitações"} · ${g.filter(aberta).length} abertas</small></h3>` + g.map(ficha).join("") : ""; }).join("") : `<div class="vazio">Nenhuma licitação com esses filtros. Tente aumentar a distância, marcar outras regiões ou mostrar as encerradas.</div>`;
   desenharMapa(base);
   salvar();
 }
@@ -543,7 +544,6 @@ function ligarZoom(svg) {
     const z = b.dataset.z;
     if (z === "tudo") { vb = [0, 0, MAPA.w, MAPA.h]; aplicarVB(); }
     else if (z === "itapeva") centrarEm(ITAPEVA, 420);
-    else if (z === "curitiba") centrarEm(CURITIBA, 320);
     else zoomEm(vb[0] + vb[2] / 2, vb[1] + vb[3] / 2, z === "+" ? 1 / 1.4 : 1.4);
   }));
 }
@@ -553,7 +553,7 @@ function trocarVista(v) {
 }
 
 /* memória do filtro só neste navegador */
-const IDS = ["f-busca", "f-km", "f-ctb", "f-vmin", "f-vmax", "f-abertas", "f-hist", "f-ordem"];
+const IDS = ["f-busca", "f-km", "f-vmin", "f-vmax", "f-abertas", "f-hist", "f-ordem"];
 function salvar() { try { localStorage.setItem("coffee-filtros", JSON.stringify(Object.fromEntries(IDS.map((id) => [id, $(id).type === "checkbox" ? $(id).checked : $(id).value])))); } catch (e) {} }
 function restaurar() { try { const s = JSON.parse(localStorage.getItem("coffee-filtros") || "{}"); IDS.forEach((id) => { if (id in s) { if ($(id).type === "checkbox") $(id).checked = s[id]; else $(id).value = s[id]; } }); } catch (e) {} }
 
@@ -566,7 +566,7 @@ $("v-lista").addEventListener("click", () => trocarVista("lista"));
 $("v-mapa").addEventListener("click", () => trocarVista("mapa"));
 $("cidade-x").addEventListener("click", () => { cidadeSel = null; aplicar(); });
 $("limpar").addEventListener("click", () => {
-  $("f-busca").value = ""; $("f-km").value = 300; $("f-ctb").checked = true; $("f-vmin").value = ""; $("f-vmax").value = ""; $("f-abertas").checked = true; $("f-hist").checked = false;
+  $("f-busca").value = ""; $("f-km").value = 300; $("f-vmin").value = ""; $("f-vmax").value = ""; $("f-abertas").checked = true; $("f-hist").checked = false;
   document.querySelectorAll(".chips input").forEach((i) => { i.checked = true; }); cidadeSel = null; aplicar();
 });
 if (matchMedia("(max-width: 860px)").matches) $("painel").open = false;
