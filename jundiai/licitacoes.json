@@ -1,0 +1,183 @@
+{
+  "gerado_em": "2026-12-03T20:00",
+  "margem_min": 0.20,
+  "lucro_min": 300,
+  "licitacoes": [
+    {
+      "id": "45780103000150-1-001383/2026", "edital": "Compra Direta 635/2026", "orgao": "Município de Jundiaí (Casa Civil)",
+      "objeto": "Utensílios de cozinha e copa (11 itens)", "plataforma": "Compra Aberta Jundiaí", "valor": 3719.12,
+      "enc": "2026-12-04T07:59", "hora": "07:59", "status": "entra", "n_itens": 11, "n_cotar": 4, "lucro": 977.70, "margem": 0.568, "frete": 65,
+      "nota": "Faqueiro, xícara com pires, copo de vidro (Tambasa) e palheta para café (Atacadão). A jarra de vidro fica em Ver TR: falta confirmar a tampa inox. Por item, sem atestado, catálogo obrigatório, entrega em 15 dias.",
+      "pncp": "https://pncp.gov.br/app/editais/45780103000150/2026/1383",
+      "docs": [{"tipo": "Edital", "titulo": "Aviso 635", "url": "https://pncp.gov.br/pncp-api/v1/orgaos/45780103000150/compras/2026/1383/arquivos/1"}],
+      "itens": [
+        {"n": 1, "d": "Bandeja em inox, cerca de 40 x 30 cm, com alças", "q": 5, "teto": 66.42, "cotar": "Não cotar", "custo": 59.16, "fu": 0, "pmin": 73.95, "forn": "Tambasa: Bandeja Inox Retangular Artinox", "obs": "Margem de 11%"},
+        {"n": 2, "d": "Jogo de talheres em inox", "q": 4, "teto": 67.07, "cotar": "Cotar", "custo": 43.98, "fu": 4.21, "pmin": 60.24, "forn": "Tambasa: Faqueiro Inox 24 peças Verão Martinazzo", "obs": "Conferir quantas peças o TR pede"},
+        {"n": 3, "d": "Palheta plástica para café, pacote com 500", "q": 6, "teto": 13.12, "cotar": "Cotar", "custo": 6.49, "fu": 0.62, "pmin": 8.89, "forn": "Atacadão: Mexedor de Café Bio Goldenplast (compra na loja)", "obs": ""},
+        {"n": 4, "d": "Xícara para café com pires (70 ml)", "q": 24, "teto": 24.35, "cotar": "Cotar", "custo": 10.31, "fu": 0.99, "pmin": 14.13, "forn": "Tambasa: Xícara Café com Pires 75 ml porcelana, caixa com 24", "obs": "75 ml (o TR pede 70 ml): conferir"},
+        {"n": 5, "d": "Chaleira elétrica, 1,8 L", "q": 5, "teto": 38.49, "cotar": "Não cotar", "custo": 51.17, "fu": 0, "pmin": 63.97, "forn": "Tambasa: Chaleira Elétrica 1,8 L Inox", "obs": "Acima do teto"},
+        {"n": 6, "d": "Garrafa térmica inox com ampola de vidro, 1 L", "q": 10, "teto": 82.55, "cotar": "Não cotar", "custo": 81.67, "fu": 0, "pmin": 102.09, "forn": "Tambasa: Bule Térmico 1 L Inox", "obs": "Margem de 1%"},
+        {"n": 7, "d": "Jarra em vidro liso com tampa em aço inox", "q": 12, "teto": 34.26, "cotar": "Ver TR", "custo": 20.49, "fu": 0, "pmin": 25.62, "forn": "Tambasa: Jarra Vidro 1,3 L com Tampa Valência (dúzia)", "obs": "Conferir se a tampa é de aço inox"},
+        {"n": 8, "d": "Jarra em aço inox", "q": 2, "teto": 49.49, "cotar": "Não cotar", "custo": 113.63, "fu": 0, "pmin": 142.04, "forn": "Tambasa: Jarra Água 2 L Inox", "obs": "Acima do teto"},
+        {"n": 9, "d": "Escorredor de talheres em aço inox", "q": 3, "teto": 27.78, "cotar": "Não cotar", "custo": null, "fu": 0, "pmin": null, "forn": "Só achado de plástico", "obs": ""},
+        {"n": 10, "d": "Rodo de pia em alumínio", "q": 3, "teto": 18.01, "cotar": "Não cotar", "custo": null, "fu": 0, "pmin": null, "forn": "Só achado de plástico", "obs": ""},
+        {"n": 11, "d": "Copo de vidro liso, 200 ml", "q": 60, "teto": 13.17, "cotar": "Cotar", "custo": 3.61, "fu": 0.35, "pmin": 4.95, "forn": "Tambasa: Copo Chopp 200 ml Baviera Wheaton, caixa com 24", "obs": "3 caixas (sobram 12). Conferir se é liso"}
+      ]
+    },
+    {
+      "id": "46384111000140-1-001339/2026", "edital": "Aviso de Contratação Direta 21/2026", "orgao": "Secretaria da Educação de SP (URE Jundiaí)",
+      "objeto": "Materiais de consumo da URE Jundiaí (informática, copa, limpeza)", "plataforma": "Compras.gov", "valor": 6238.00,
+      "enc": "2026-12-04T09:00", "hora": "09:00", "status": "entra", "n_itens": 15, "n_cotar": 4, "lucro": 562.32, "margem": 0.455, "frete": 35,
+      "nota": "Pequena: assento sanitário, mouse, inseticida e odorizador, todos da Tambasa. A garrafa térmica saiu (12%). Sem atestado; por item; entrega em 30 dias.",
+      "pncp": "https://pncp.gov.br/app/editais/46384111000140/2026/1339",
+      "docs": [
+        {"tipo": "Edital", "titulo": "Aviso de Contratação Direta 021/2026", "url": "https://pncp.gov.br/pncp-api/v1/orgaos/46384111000140/compras/2026/1339/arquivos/1"},
+        {"tipo": "TR", "titulo": "Termo de Referência atualizado", "url": "https://pncp.gov.br/pncp-api/v1/orgaos/46384111000140/compras/2026/1339/arquivos/3"},
+        {"tipo": "Anexo", "titulo": "Despacho autorizador", "url": "https://pncp.gov.br/pncp-api/v1/orgaos/46384111000140/compras/2026/1339/arquivos/2"}
+      ],
+      "itens": [
+        {"n": 3, "d": "Mouse óptico USB com fio", "q": 10, "teto": 15.00, "cotar": "Cotar", "custo": 9.37, "fu": 0.51, "pmin": 12.36, "forn": "Tambasa: Mouse USB Multilaser", "obs": ""},
+        {"n": 9, "d": "Garrafa térmica 1,8 L inox, serve-jato", "q": 10, "teto": 123.90, "cotar": "Não cotar", "custo": 109.09, "fu": 0, "pmin": 136.37, "forn": "Tambasa: Garrafa Térmica 1,8 L Pressão Inox", "obs": "Margem de 12%"},
+        {"n": 12, "d": "Odorizador de ambiente aerosol, lavanda", "q": 20, "teto": 13.54, "cotar": "Cotar", "custo": 10.25, "fu": 0.56, "pmin": 13.52, "forn": "Tambasa: Odorizador Aerosol 400 ml", "obs": "No limite dos 20%"},
+        {"n": 13, "d": "Inseticida aerosol", "q": 20, "teto": 18.80, "cotar": "Cotar", "custo": 9.25, "fu": 0.51, "pmin": 12.20, "forn": "Tambasa: Inseticida Aerosol Buzzoff", "obs": ""},
+        {"n": 14, "d": "Assento de vaso sanitário com tampa, branco", "q": 6, "teto": 73.03, "cotar": "Cotar", "custo": 25.66, "fu": 1.41, "pmin": 33.84, "forn": "Tambasa: Assento Sanitário Branco Herc", "obs": "TR pede com tampa: conferir"}
+      ]
+    },
+    {
+      "id": "45780103000150-1-001384/2026", "edital": "Compra Direta 636/2026", "orgao": "Município de Jundiaí",
+      "objeto": "Treinamento em informática com fornecimento de apostila", "plataforma": "Compra Aberta Jundiaí", "valor": 7500.00,
+      "enc": "2026-12-04T07:59", "hora": "07:59", "status": "fora", "n_itens": 1, "n_cotar": 0, "lucro": 0, "margem": null,
+      "nota": "Fora: é serviço (treinamento).",
+      "pncp": "https://pncp.gov.br/app/editais/45780103000150/2026/1384",
+      "docs": [{"tipo": "Edital", "titulo": "Aviso 636", "url": "https://pncp.gov.br/pncp-api/v1/orgaos/45780103000150/compras/2026/1384/arquivos/1"}], "itens": []
+    },
+    {
+      "id": "14602175000183-1-000128/2026", "edital": "Dispensa 128/2026", "orgao": "Escola de Gestão Pública de Jundiaí",
+      "objeto": "Teleprompter portátil 10,5\" com controle (1 un)", "plataforma": "Compra Aberta Jundiaí", "valor": 320.53,
+      "enc": "2026-12-04T07:59", "hora": "07:59", "status": "fora", "n_itens": 1, "n_cotar": 0, "lucro": 0, "margem": null,
+      "nota": "Fora: o teto inteiro é R$ 320,53, então o lucro não chega aos R$ 300.",
+      "pncp": "https://pncp.gov.br/app/editais/14602175000183/2026/128",
+      "docs": [{"tipo": "TR", "titulo": "Termo de Referência", "url": "https://pncp.gov.br/pncp-api/v1/orgaos/14602175000183/compras/2026/128/arquivos/1"}], "itens": []
+    },
+    {
+      "id": "45780103000150-1-001386/2026", "edital": "Dispensa 1386/2026", "orgao": "Município de Jundiaí (Casa Civil)",
+      "objeto": "Ar-condicionado split 9.000 BTU com instalação (4 un)", "plataforma": "Compra Aberta Jundiaí", "valor": 9351.60,
+      "enc": "2026-12-04T07:59", "hora": "07:59", "status": "fora", "n_itens": 1, "n_cotar": 0, "lucro": 0, "margem": null,
+      "nota": "Fora: a instalação (serviço) vem junto no mesmo item.",
+      "pncp": "https://pncp.gov.br/app/editais/45780103000150/2026/1386",
+      "docs": [{"tipo": "Edital", "titulo": "Edital", "url": "https://pncp.gov.br/pncp-api/v1/orgaos/45780103000150/compras/2026/1386/arquivos/1"}], "itens": []
+    },
+    {
+      "id": "45780103000150-1-001388/2026", "edital": "Compra Direta 637/2026", "orgao": "Município de Jundiaí (Promoção da Saúde)",
+      "objeto": "Serviço de grafitagem (384 m²)", "plataforma": "Compra Aberta Jundiaí", "valor": 38400.00,
+      "enc": "2026-12-04T07:59", "hora": "07:59", "status": "fora", "n_itens": 1, "n_cotar": 0, "lucro": 0, "margem": null,
+      "nota": "Fora: é serviço.",
+      "pncp": "https://pncp.gov.br/app/editais/45780103000150/2026/1388",
+      "docs": [{"tipo": "Edital", "titulo": "Aviso 637", "url": "https://pncp.gov.br/pncp-api/v1/orgaos/45780103000150/compras/2026/1388/arquivos/1"}], "itens": []
+    },
+    {
+      "id": "50985266000109-1-000165/2026", "edital": "Compra Direta 186/2026", "orgao": "Faculdade de Medicina de Jundiaí",
+      "objeto": "Maravalha de pinus irradiada para biotério (80 sacos de 5 kg)", "plataforma": "Compra Aberta Jundiaí", "valor": 13652.80,
+      "enc": "2026-12-07T07:59", "hora": "07:59", "status": "fora", "n_itens": 1, "n_cotar": 0, "lucro": 0, "margem": null,
+      "nota": "Fora: exige atestado de capacidade técnica.",
+      "pncp": "https://pncp.gov.br/app/editais/50985266000109/2026/165",
+      "docs": [{"tipo": "Edital", "titulo": "Documento da compra", "url": "https://pncp.gov.br/pncp-api/v1/orgaos/50985266000109/compras/2026/165/arquivos/1"}], "itens": []
+    },
+    {
+      "id": "45780103000150-1-001387/2026", "edital": "Compra Direta 639/2026", "orgao": "Município de Jundiaí (Educação)",
+      "objeto": "Tatame de EVA 1 x 1 m, 20 mm (80 peças)", "plataforma": "Compra Aberta Jundiaí", "valor": 5224.80,
+      "enc": "2026-12-07T07:59", "hora": "07:59", "status": "fora", "n_itens": 1, "n_cotar": 0, "lucro": 0, "margem": null,
+      "nota": "Fora: o teto de R$ 65,31 por peça fica no preço de mercado (R$ 64 a R$ 83), margem de 1% ou menos.",
+      "pncp": "https://pncp.gov.br/app/editais/45780103000150/2026/1387",
+      "docs": [{"tipo": "Edital", "titulo": "Aviso 639", "url": "https://pncp.gov.br/pncp-api/v1/orgaos/45780103000150/compras/2026/1387/arquivos/1"}], "itens": []
+    },
+    {
+      "id": "45780103000150-1-001398/2026", "edital": "Compra Direta 626/2026", "orgao": "Município de Jundiaí (Promoção da Saúde)",
+      "objeto": "Alimentos perecíveis, não perecíveis e descartáveis (lote único, 12 meses)", "plataforma": "Compra Aberta Jundiaí", "valor": 30985.10,
+      "enc": "2026-12-08T07:59", "hora": "07:59", "status": "conferir", "n_itens": 3, "n_cotar": 0, "lucro": 0, "margem": null,
+      "nota": "Conferir (baixa prioridade): a lista de produtos só aparece no Compra Aberta e a entrega é parcelada por 12 meses. Sem atestado. Ainda sem custo.",
+      "pncp": "https://pncp.gov.br/app/editais/45780103000150/2026/1398",
+      "docs": [{"tipo": "Edital", "titulo": "Aviso 626", "url": "https://pncp.gov.br/pncp-api/v1/orgaos/45780103000150/compras/2026/1398/arquivos/1"}], "itens": []
+    },
+    {
+      "id": "45780103000150-1-001400/2026", "edital": "Compra Direta 645/2026", "orgao": "Município de Jundiaí (Administração e Gestão de Pessoas)",
+      "objeto": "Soprador de folhas a gasolina (2 un)", "plataforma": "Compra Aberta Jundiaí", "valor": 3878.00,
+      "enc": "2026-12-08T07:59", "hora": "07:59", "status": "entra", "n_itens": 1, "n_cotar": 1, "lucro": 1540.00, "margem": 0.397, "frete": 25,
+      "nota": "Soprador costal Toyama TB57B (56,5 cc) na Amazon. O aviso não fixa a cilindrada; o Vonder SCV 427 (R$ 645) também serve se o detalhe não pedir mais potência. Catálogo obrigatório, entrega em 10 dias no Paço.",
+      "pncp": "https://pncp.gov.br/app/editais/45780103000150/2026/1400",
+      "docs": [{"tipo": "Edital", "titulo": "Aviso 645", "url": "https://pncp.gov.br/pncp-api/v1/orgaos/45780103000150/compras/2026/1400/arquivos/1"}],
+      "itens": [
+        {"n": 1, "d": "Soprador de folhas a gasolina", "q": 2, "teto": 1939.00, "cotar": "Cotar", "custo": 1156.50, "fu": 12.50, "pmin": 1461.25, "forn": "Amazon: Soprador Costal Toyama TB57B", "link": "https://www.amazon.com.br/dp/B07B3FF9NV", "obs": "Frete grátis"}
+      ]
+    },
+    {
+      "id": "45780103000150-1-001401/2026", "edital": "Compra Direta 644/2026", "orgao": "Município de Jundiaí (Segurança Pública)",
+      "objeto": "Saco plástico para embalagem, pacote de 5 kg (50 kg)", "plataforma": "Compra Aberta Jundiaí", "valor": 1282.50,
+      "enc": "2026-12-08T07:59", "hora": "07:59", "status": "fora", "n_itens": 1, "n_cotar": 0, "lucro": 0, "margem": null,
+      "nota": "Fora: o teto de R$ 128,25 o pacote fica no preço de mercado do saco transparente (R$ 115 a R$ 150), margem de 10% ou menos.",
+      "pncp": "https://pncp.gov.br/app/editais/45780103000150/2026/1401",
+      "docs": [{"tipo": "Edital", "titulo": "Aviso 644", "url": "https://pncp.gov.br/pncp-api/v1/orgaos/45780103000150/compras/2026/1401/arquivos/1"}], "itens": []
+    },
+    {
+      "id": "45780103000150-1-001402/2026", "edital": "Compra Direta 648/2026", "orgao": "Município de Jundiaí (Administração e Gestão de Pessoas)",
+      "objeto": "Materiais elétricos: disjuntores, tomadas e refletor LED RGB 600 W", "plataforma": "Compra Aberta Jundiaí", "valor": 2180.60,
+      "enc": "2026-12-08T07:59", "hora": "07:59", "status": "fora", "n_itens": 5, "n_cotar": 0, "lucro": 0, "margem": null,
+      "nota": "Fora: o refletor RGB de 600 W não existe abaixo do teto e o TR pode julgar por lote; os disjuntores sozinhos dariam cerca de R$ 175 de lucro, abaixo dos R$ 300.",
+      "pncp": "https://pncp.gov.br/app/editais/45780103000150/2026/1402",
+      "docs": [{"tipo": "Edital", "titulo": "Aviso 648", "url": "https://pncp.gov.br/pncp-api/v1/orgaos/45780103000150/compras/2026/1402/arquivos/1"}], "itens": []
+    },
+    {
+      "id": "45780103000150-1-001403/2026", "edital": "Compra Direta 647/2026", "orgao": "Município de Jundiaí (Administração e Gestão de Pessoas)",
+      "objeto": "Materiais hidráulicos e de construção (21 itens)", "plataforma": "Compra Aberta Jundiaí", "valor": 8362.64,
+      "enc": "2026-12-08T07:59", "hora": "07:59", "status": "entra", "n_itens": 21, "n_cotar": 7, "lucro": 978.50, "margem": 0.431, "frete": 160,
+      "nota": "7 itens com 20% ou mais: luva, anel de borracha, válvula de pia, adesivo PU e disco de corte na Obramax (retirada em SP); torneira e acabamento Hydra Luxo na Leroy Merlin. A fechadura fica em Ver TR (só achei a naval bege). Catálogo obrigatório, entrega em 10 dias.",
+      "pncp": "https://pncp.gov.br/app/editais/45780103000150/2026/1403",
+      "docs": [{"tipo": "Edital", "titulo": "Aviso 647", "url": "https://pncp.gov.br/pncp-api/v1/orgaos/45780103000150/compras/2026/1403/arquivos/1"}],
+      "itens": [
+        {"n": 1, "d": "Luva de PVC rígido marrom soldável, 25 mm", "q": 50, "teto": 0.85, "cotar": "Cotar", "custo": 0.47, "fu": 0.07, "pmin": 0.68, "forn": "Obramax: Luva Soldável PVC 25 mm Amanco", "obs": "Retirada na Obramax (SP)"},
+        {"n": 2, "d": "Bucha de redução PVC soldável curta, 50 x 40 mm", "q": 10, "teto": 4.15, "cotar": "Não cotar", "custo": 3.25, "fu": 0, "pmin": 4.07, "forn": "Obramax: Bucha de Redução Amanco", "obs": "19,6% com o frete"},
+        {"n": 3, "d": "Trincha média 2\"", "q": 10, "teto": 5.25, "cotar": "Não cotar", "custo": 4.90, "fu": 0, "pmin": 6.13, "forn": "Obramax: Trincha Atlas 395", "obs": "Margem de 7%"},
+        {"n": 4, "d": "Trincha média 2 1/2\"", "q": 10, "teto": 6.97, "cotar": "Não cotar", "custo": 5.90, "fu": 0, "pmin": 7.38, "forn": "Obramax: Trincha Atlas 395", "obs": "Margem de 15%"},
+        {"n": 5, "d": "Trincha média 3\"", "q": 10, "teto": 9.18, "cotar": "Não cotar", "custo": 8.90, "fu": 0, "pmin": 11.13, "forn": "Obramax: Trincha Atlas 395", "obs": "Margem de 3%"},
+        {"n": 6, "d": "Trincha média 4\"", "q": 6, "teto": 12.34, "cotar": "Não cotar", "custo": 9.90, "fu": 0, "pmin": 12.38, "forn": "Obramax: Trincha Atlas 395", "obs": "19,8%, abaixo de 20%"},
+        {"n": 7, "d": "Fita veda-rosca 3/4\", 25 m", "q": 100, "teto": 2.46, "cotar": "Não cotar", "custo": 4.12, "fu": 0, "pmin": 5.15, "forn": "Obramax: Fita Veda Rosca Firlon", "obs": "Acima do teto"},
+        {"n": 8, "d": "Anel de borracha para tubo de PVC 50 mm", "q": 100, "teto": 1.60, "cotar": "Cotar", "custo": 0.60, "fu": 0.08, "pmin": 0.86, "forn": "Obramax: Anel de Vedação DN50 Amanco", "obs": "Retirada na Obramax (SP)"},
+        {"n": 9, "d": "Registro regulador de vazão ABS", "q": 50, "teto": 34.90, "cotar": "Não cotar", "custo": 31.25, "fu": 0, "pmin": 39.07, "forn": "Leroy Merlin: Registro Censi 1/2\"", "obs": "Margem de 10%"},
+        {"n": 10, "d": "Rolo de pintura 23 cm antirrespingo com cabo", "q": 10, "teto": 16.27, "cotar": "Não cotar", "custo": 25.80, "fu": 0, "pmin": 32.25, "forn": "Obramax: Rolo Tigre + cabo", "obs": "Acima do teto"},
+        {"n": 11, "d": "Silicone acético com fungicida, 300 ml", "q": 6, "teto": 14.95, "cotar": "Não cotar", "custo": 18.90, "fu": 0, "pmin": 23.63, "forn": "Obramax: Silicone Bautech", "obs": "Acima do teto"},
+        {"n": 12, "d": "Torneira para pia, bica móvel de parede, 1/2\"", "q": 6, "teto": 79.90, "cotar": "Cotar", "custo": 49.90, "fu": 7.05, "pmin": 71.19, "forn": "Leroy Merlin: Torneira 1168 C-34 bica móvel de parede", "obs": "Conferir estoque e frete para 6 un"},
+        {"n": 13, "d": "Acionador completo para válvula 1 1/4\"", "q": 50, "teto": 34.90, "cotar": "Não cotar", "custo": 36.90, "fu": 0, "pmin": 46.13, "forn": "Leroy Merlin: Kit Acionador Hydra Luxo Blukit", "obs": "Acima do teto"},
+        {"n": 14, "d": "Válvula para pia tipo americana, metal, 3 1/2\" x 1\"", "q": 15, "teto": 29.90, "cotar": "Cotar", "custo": 9.90, "fu": 1.40, "pmin": 14.13, "forn": "Obramax: Válvula Cromada Americana Pádova", "obs": "Conferir saída de 1\""},
+        {"n": 15, "d": "Fechadura tubular com botão e chave para divisória, bege", "q": 10, "teto": 122.88, "cotar": "Ver TR", "custo": 70.70, "fu": 0, "pmin": 88.38, "forn": "Leroy Merlin: Fechadura Naval Espaçofix bege (frete de R$ 135)", "obs": "É naval, não tubular: perguntar se aceitam"},
+        {"n": 16, "d": "Adesivo PU monocomponente, bisnaga de 350 a 400 g", "q": 6, "teto": 19.50, "cotar": "Cotar", "custo": 9.90, "fu": 1.40, "pmin": 14.13, "forn": "Obramax: Selante PU40 Branco 360 g Unipega", "obs": "Retirada na Obramax (SP)"},
+        {"n": 17, "d": "Acabamento para válvula de descarga Hydra Luxo, cromado", "q": 10, "teto": 89.90, "cotar": "Cotar", "custo": 49.76, "fu": 7.03, "pmin": 70.99, "forn": "Leroy Merlin: Acabamento Hydra Luxo Blukit", "obs": "Conferir estoque e frete para 10 un"},
+        {"n": 18, "d": "Areia média ensacada, 20 kg", "q": 40, "teto": 6.90, "cotar": "Não cotar", "custo": 5.19, "fu": 0, "pmin": 6.49, "forn": "Obramax: Areia Média Pedrasil", "obs": "800 kg para buscar em SP"},
+        {"n": 19, "d": "Pedrisco ensacado, 20 kg", "q": 15, "teto": 6.90, "cotar": "Não cotar", "custo": 4.96, "fu": 0, "pmin": 6.20, "forn": "Obramax: Pedrisco Pedrasil", "obs": "Sobra só R$ 8"},
+        {"n": 20, "d": "Disco de corte aço inox e carbono 4 1/2\"", "q": 50, "teto": 2.50, "cotar": "Cotar", "custo": 0.89, "fu": 0.13, "pmin": 1.27, "forn": "Obramax: Disco de Corte Inox 115 mm Eda", "obs": "Retirada na Obramax (SP)"},
+        {"n": 21, "d": "Tubo PVC rígido soldável branco, 40 mm", "q": 15, "teto": 11.00, "cotar": "Não cotar", "custo": 15.90, "fu": 0, "pmin": 19.88, "forn": "Obramax: Tubo DN40 Krona, barra de 3 m", "obs": "Acima do teto"}
+      ]
+    },
+    {
+      "id": "45780103000150-1-001404/2026", "edital": "Compra Direta 646/2026", "orgao": "Município de Jundiaí (Cultura)",
+      "objeto": "Ventilador de coluna oscilante 40 cm, 220 V (40 un)", "plataforma": "Compra Aberta Jundiaí", "valor": 8045.20,
+      "enc": "2026-12-08T07:59", "hora": "07:59", "status": "entra", "n_itens": 1, "n_cotar": 1, "lucro": 2317.80, "margem": 0.288, "frete": 25,
+      "nota": "Ventisol Turbo 40 cm 220 V na Amazon (até 10 por pedido). Alternativa num pedido só: Britânia AVCE02 na Webcontinental, R$ 147,11 + R$ 6,40 de frete. Sem catálogo, entrega em 15 dias.",
+      "pncp": "https://pncp.gov.br/app/editais/45780103000150/2026/1404",
+      "docs": [{"tipo": "Edital", "titulo": "Aviso 646", "url": "https://pncp.gov.br/pncp-api/v1/orgaos/45780103000150/compras/2026/1404/arquivos/1"}],
+      "itens": [
+        {"n": 1, "d": "Ventilador de coluna oscilante, 3 velocidades, 40 cm, 220 V", "q": 40, "teto": 201.13, "cotar": "Cotar", "custo": 142.56, "fu": 0.63, "pmin": 178.99, "forn": "Amazon: Ventisol Turbo 6 Pás 40 cm 220 V", "link": "https://www.amazon.com.br/dp/B078X4NBFP", "obs": "4 pedidos de 10"}
+      ]
+    },
+    {
+      "id": "50985266000109-1-000166/2026", "edital": "Compra Direta 187/2026", "orgao": "Faculdade de Medicina de Jundiaí",
+      "objeto": "Impressora multifuncional jato de tinta colorida, referência HP OfficeJet Pro 9730 (3 un)", "plataforma": "Compra Aberta Jundiaí", "valor": 11765.85,
+      "enc": "2026-12-09T07:59", "hora": "07:59", "status": "entra", "n_itens": 1, "n_cotar": 1, "lucro": 4102.85, "margem": 0.349, "frete": 25,
+      "nota": "Conferindo a equivalência: HP OfficeJet Pro 9130b (A4, fax, duplex, ADF de 35 folhas, Ethernet) na Amazon. A 9730 de referência é A3 e sai R$ 3.399,99 (13%). Catálogo obrigatório, entrega em 30 dias.",
+      "pncp": "https://pncp.gov.br/app/editais/50985266000109/2026/166",
+      "docs": [{"tipo": "Edital", "titulo": "Documento da compra", "url": "https://pncp.gov.br/pncp-api/v1/orgaos/50985266000109/compras/2026/166/arquivos/1"}],
+      "itens": [
+        {"n": 1, "d": "Impressora multifuncional jato de tinta colorida, duplex, ADF 35 folhas, USB e Ethernet", "q": 3, "teto": 3921.95, "cotar": "Cotar", "custo": 2546.00, "fu": 8.33, "pmin": 3192.92, "forn": "Amazon: HP OfficeJet Pro 9130b", "link": "https://www.amazon.com.br/dp/B0CT91CP63", "obs": "Conferir se a FMJ aceita A4"}
+      ]
+    }
+  ]
+}
