@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dispensas de Jundiaí</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Mesmo padrão do painel de Itapeva (coffee break), agora para as dispensas de Jundiaí.
+   Filtros à esquerda; fichas com prazo, teto, lucro e margem na regra dos 20%.
+   Verde-pinheiro = entra na regra; caramelo = conferir; tijolo = fora. */
+:root {
+  --papel: #f5f4f1; --ficha: #ffffff; --tinta: #1b2a3d; --tinta-2: #5d6876; --linha: #dcd8d1;
+  --marinho: #1b2a3d; --marinho-claro: #e4e9f0; --sobre-marinho: #ffffff;
+  --cafe: #8a4b1f; --cafe-fundo: #f6e8dc; --pinho: #1f6b4a; --pinho-claro: #e1f1e8;
+  --alerta: #a3401a; --alerta-claro: #fbe9e1;
+  --f-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --f-texto: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-num: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papel: #14120f; --ficha: #1e1b17; --tinta: #ece8e2; --tinta-2: #a59d92; --linha: #34302a;
+    --marinho: #a9c0dc; --marinho-claro: #232c37; --sobre-marinho: #111418;
+    --cafe: #e3a46f; --cafe-fundo: #3a2719; --pinho: #6cc79a; --pinho-claro: #173327;
+    --alerta: #f29a6e; --alerta-claro: #3b2117; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 16px/1.45 var(--f-texto);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 48px; }
+a { color: var(--marinho); }
+:focus-visible { outline: 2px solid var(--cafe); outline-offset: 2px; }
+.casca { max-width: 1180px; margin: 0 auto; display: grid; gap: 20px; }
+header { display: grid; gap: 14px; }
+.marca { display: flex; align-items: center; gap: 12px; color: var(--tinta-2); font-size: 0.9rem; flex-wrap: wrap; }
+.selo { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--marinho); color: var(--sobre-marinho);
+  font: 800 0.95rem var(--f-display); box-shadow: inset 0 0 0 2px var(--cafe); flex: none; }
+.marca b { color: var(--tinta); font-weight: 700; }
+.marca .voltar { margin-left: auto; font-size: 0.88rem; }
+h1 { font: 800 clamp(1.8rem, 4.4vw, 2.6rem)/1.05 var(--f-display); margin: 0; letter-spacing: -0.015em; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--cafe); }
+.sub { color: var(--tinta-2); max-width: 72ch; margin: 0; }
+.placar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 760px) { .placar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.num { background: var(--ficha); border: 1px solid var(--linha); border-radius: 10px; padding: 10px 14px; min-width: 0; }
+.num span { display: block; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--tinta-2); }
+.num b { display: block; font: 600 1.35rem/1.2 var(--f-num); font-variant-numeric: tabular-nums; margin-top: 2px; overflow-wrap: anywhere; }
+.num small { color: var(--tinta-2); font-size: 0.82rem; }
+.num.ok { box-shadow: inset 4px 0 0 var(--pinho); }
+.num.caixa { box-shadow: inset 4px 0 0 var(--cafe); }
+.corpo { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 860px) { .corpo { grid-template-columns: minmax(0, 1fr); } }
+main { min-width: 0; }
+.filtros { background: var(--ficha); border: 1px solid var(--linha); border-radius: 10px; padding: 16px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
+@media (max-width: 860px) { .filtros { position: static; } }
+.filtros summary { font: 600 1.05rem var(--f-display); cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+.filtros summary::-webkit-details-marker { display: none; }
+.filtros summary::after { content: "▾"; color: var(--tinta-2); }
+.filtros[open] summary::after { content: "▴"; }
+.grade { display: grid; gap: 14px; margin-top: 12px; }
+.campo { display: grid; gap: 5px; }
+.campo > label, .campo > .rot { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--tinta-2); }
+input[type="search"], input[type="number"], select { width: 100%; font: inherit; font-size: 0.95rem; color: var(--tinta); background: var(--papel);
+  border: 1px solid var(--linha); border-radius: 6px; padding: 7px 9px; min-width: 0; }
+.par { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips label { display: inline-flex; align-items: center; gap: 5px; font-size: 0.88rem; border: 1px solid var(--linha); border-radius: 999px; padding: 3px 10px; cursor: pointer; user-select: none; }
+.chips small { color: var(--tinta-2); font-family: var(--f-num); font-size: 0.72rem; }
+.chips input { accent-color: var(--marinho); margin: 0; }
+.chips label:has(input:checked) { background: var(--marinho-claro); border-color: var(--marinho); }
+.check { display: flex; align-items: flex-start; gap: 8px; font-size: 0.95rem; cursor: pointer; }
+.check input { accent-color: var(--marinho); width: 16px; height: 16px; margin: 3px 0 0; flex: none; }
+button { font: inherit; cursor: pointer; }
+.limpar { background: none; border: 1px solid var(--linha); color: var(--tinta-2); border-radius: 6px; padding: 6px 10px; font-size: 0.88rem; }
+.barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.conta { font: 600 1.1rem var(--f-display); }
+.conta small { font: 400 0.9rem var(--f-texto); color: var(--tinta-2); }
+.ordem { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--tinta-2); }
+.ordem select { width: auto; }
+.lista { display: grid; gap: 10px; margin-top: 12px; }
+.ficha { background: var(--ficha); border: 1px solid var(--linha); border-radius: 10px; padding: 14px 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 18px; }
+.ficha.entra { border-color: var(--pinho); box-shadow: inset 4px 0 0 var(--pinho); }
+.ficha.conferir { box-shadow: inset 4px 0 0 var(--cafe); }
+.ficha.fora { opacity: 0.82; }
+.ficha > div { min-width: 0; }
+.onde { font: 600 1.06rem/1.25 var(--f-texto); }
+.onde small { font-weight: 400; color: var(--tinta-2); font-size: 0.9rem; }
+.orgao { color: var(--tinta-2); font-size: 0.88rem; }
+.objeto { margin: 6px 0 0; font-size: 0.95rem; overflow-wrap: anywhere; text-wrap: pretty; }
+.nota-f { margin: 4px 0 0; font-size: 0.88rem; color: var(--tinta-2); }
+.ficha.entra .nota-f { color: var(--tinta); }
+.etq { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.etq span { font-size: 0.78rem; border-radius: 4px; padding: 1px 7px; background: var(--papel); color: var(--tinta-2); border: 1px solid var(--linha); }
+.etq .s-entra { color: var(--pinho); background: var(--pinho-claro); border-color: transparent; font-weight: 700; }
+.etq .s-conferir { color: var(--cafe); background: var(--cafe-fundo); border-color: transparent; font-weight: 700; }
+.etq .s-fora { color: var(--alerta); background: var(--alerta-claro); border-color: transparent; font-weight: 700; }
+.lado-ficha { text-align: right; display: grid; gap: 4px; align-content: start; }
+.valor { font: 600 1.12rem var(--f-num); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.valor small { display: block; font: 400 0.75rem var(--f-texto); color: var(--tinta-2); }
+.lucro { font: 600 1rem var(--f-num); color: var(--pinho); white-space: nowrap; }
+.lucro small { display: block; font: 400 0.75rem var(--f-texto); color: var(--tinta-2); }
+.prazo { justify-self: end; font: 600 0.85rem var(--f-num); border-radius: 4px; padding: 2px 8px; background: var(--papel); color: var(--tinta-2); white-space: nowrap; }
+.prazo.logo { background: var(--alerta-claro); color: var(--alerta); }
+.prazo.fim { text-decoration: line-through; }
+.quando { font-size: 0.85rem; color: var(--tinta-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.docs { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-top: 1px dashed var(--linha); padding-top: 10px; margin-top: 4px; }
+.bt { display: inline-flex; align-items: center; gap: 6px; font-size: 0.88rem; font-weight: 600; text-decoration: none; border-radius: 6px; padding: 5px 11px; border: 1px solid var(--linha); color: var(--tinta); background: var(--ficha); max-width: 100%; }
+.bt:hover { border-color: var(--marinho); }
+.bt.pncp { border-color: var(--marinho); color: var(--sobre-marinho); background: var(--marinho); }
+.bt.tr { border-color: var(--cafe); }
+.bt i { font-style: normal; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; color: var(--tinta-2); }
+.bt.pncp i { color: inherit; opacity: 0.8; }
+details.mais { grid-column: 1 / -1; }
+details.mais summary { cursor: pointer; font-size: 0.88rem; font-weight: 600; color: var(--marinho); }
+.tab-itens { overflow-x: auto; margin-top: 8px; }
+.tab-itens table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+.tab-itens th, .tab-itens td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+.tab-itens th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--tinta-2); }
+.tab-itens td.n { text-align: right; font-family: var(--f-num); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tab-itens tr.cotar td { background: var(--pinho-claro); }
+.tab-itens tr.vertr td { background: var(--cafe-fundo); }
+.tab-itens tr.nao td { color: var(--tinta-2); }
+.tab-itens td.pm { font-weight: 700; color: var(--tinta); }
+.tab-itens small { color: var(--tinta-2); display: block; }
+@media (max-width: 560px) {
+  .ficha { grid-template-columns: minmax(0, 1fr); }
+  .lado-ficha { text-align: left; grid-auto-flow: column; justify-content: start; align-items: baseline; gap: 10px; }
+  .prazo { justify-self: start; }
+}
+.vazio { padding: 28px; text-align: center; color: var(--tinta-2); background: var(--ficha); border: 1px dashed var(--linha); border-radius: 10px; }
+.nota { color: var(--tinta-2); font-size: 0.85rem; max-width: 78ch; margin-top: 20px; }
+@media (prefers-reduced-motion: no-preference) { .ficha { transition: border-color .15s; } .ficha:hover { border-color: var(--marinho); } }
+</style>
+</head>
+<body>
+<div class="casca">
+  <header>
+    <div class="marca"><div class="selo" aria-hidden="true">DC</div><div>Preparado por <b>Duarte Carvalho Consultoria</b> · <span id="coleta">PNCP</span></div><a class="voltar" href="../">Painel de coffee break (Itapeva) →</a></div>
+    <h1>Dispensas de Jundiaí: o que <em>entra na regra dos 20%</em></h1>
+    <p class="sub">Dispensas de órgãos com sede em Jundiaí que ainda recebem proposta. Cada ficha traz prazo, valor estimado, os itens com teto, custo, frete rateado, preço mínimo de lance e margem. Só entram as que dão 20% ou mais sobre o preço, pelo menos R$ 300 de lucro e não pedem atestado.</p>
+    <div class="placar" id="placar"></div>
+  </header>
+
+  <div class="corpo">
+    <details class="filtros" id="painel" open>
+      <summary>Filtros</summary>
+      <div class="grade">
+        <div class="campo">
+          <label for="f-busca">Órgão, objeto ou item</label>
+          <input type="search" id="f-busca" placeholder="ex.: ventilador, Faculdade" autocomplete="off">
+        </div>
+        <div class="campo">
+          <span class="rot">Situação na regra</span>
+          <div class="chips" id="f-status"></div>
+        </div>
+        <div class="campo">
+          <span class="rot">Plataforma</span>
+          <div class="chips" id="f-plat"></div>
+        </div>
+        <div class="campo">
+          <span class="rot">Valor estimado (R$)</span>
+          <div class="par">
+            <input type="number" id="f-vmin" placeholder="de" min="0" step="1000" inputmode="numeric" aria-label="Valor estimado a partir de">
+            <input type="number" id="f-vmax" placeholder="até" min="0" step="1000" inputmode="numeric" aria-label="Valor estimado até">
+          </div>
+        </div>
+        <div class="campo">
+          <span class="rot">Prazo</span>
+          <label class="check"><input type="checkbox" id="f-abertas" checked> Esconder as encerradas</label>
+        </div>
+        <button type="button" class="limpar" id="limpar">Limpar filtros</button>
+      </div>
+    </details>
+
+    <main>
+      <div class="barra">
+        <div class="conta" id="conta"></div>
+        <label class="ordem" for="f-ordem">Ordenar por
+          <select id="f-ordem">
+            <option value="prazo">Encerra primeiro</option>
+            <option value="lucro">Maior lucro</option>
+            <option value="maior">Maior valor</option>
+            <option value="menor">Menor valor</option>
+          </select>
+        </label>
+      </div>
+      <div class="lista" id="lista"><div class="vazio">Carregando as dispensas…</div></div>
+      <p class="nota">Fonte: Portal Nacional de Contratações Públicas (PNCP), busca de dispensas de órgãos com sede em Jundiaí feita em 03/12/2026; as que encerraram antes de 04/12 saíram do painel. Custos de 30/11 a 03/12 no fornecedor mais barato achado (Tambasa, Atacadão, Amazon, Obramax, Leroy Merlin, Webcontinental); preços mudam, confira antes do lance. Preço mínimo = custo entregue ÷ (1 − 20%), arredondado para cima; o frete estimado de cada dispensa é rateado pelo custo dos itens a cotar. Lucro e margem calculados no teto, só com os itens a cotar e já descontando o frete. Os avisos da Prefeitura de Jundiaí são exclusivos para ME/EPP, sem atestado, e dão preferência à Região Metropolitana de Jundiaí. Antes de decidir, leia o aviso: habilitação, prazo de entrega e forma de pagamento estão lá.</p>
+    </main>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const semAcento = (s) => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const din = (v) => v == null ? "—" : "R$ " + Number(v).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const pct = (v) => v == null ? "—" : (v * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "%";
+const qtd = (q) => Number(q).toLocaleString("pt-BR", { maximumFractionDigits: 2 });
+const agora = new Date();
+const STATUS = [["entra", "Entra na regra"], ["conferir", "Conferir"], ["fora", "Fora da regra"]];
+const ROT = Object.fromEntries(STATUS);
+let L = [], MARGEM = 0.2;
+const aberta = (o) => new Date(o.enc) > agora;
+const invest = (o) => o.itens.filter((i) => i.cotar === "Cotar").reduce((s, i) => s + i.q * i.custo, 0);
+
+function prazoTxt(o) {
+  const ms = new Date(o.enc) - agora;
+  if (ms <= 0) return ["encerrada", "fim"];
+  const h = ms / 36e5;
+  if (h < 24) return ["faltam " + Math.max(1, Math.round(h)) + " h", "logo"];
+  const d = Math.floor(h / 24);
+  return ["faltam " + d + (d === 1 ? " dia" : " dias"), d <= 2 ? "logo" : ""];
+}
+const fmtQuando = (o) => new Date(o.enc).toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "2-digit" }) + " às " + o.hora;
+
+async function carregar() {
+  try {
+    const d = await (await fetch("licitacoes.json", { cache: "no-cache" })).json();
+    L = d.licitacoes || []; MARGEM = d.margem_min ?? 0.2;
+    L.forEach((o) => { o.docs = [].concat(o.docs || []); o.itens = [].concat(o.itens || []); });
+    const g = new Date(d.gerado_em);
+    $("coleta").textContent = "PNCP, atualizado em " + g.toLocaleDateString("pt-BR");
+    preencher(); restaurar(); aplicar();
+  } catch (e) {
+    $("lista").innerHTML = `<div class="vazio">Não deu para carregar os dados (${esc(e.message)}). Recarregue a página.</div>`;
+  }
+}
+function chips(el, campo, valores, rotulos) {
+  const cont = {}; L.filter(aberta).forEach((o) => { cont[o[campo]] = (cont[o[campo]] || 0) + 1; });
+  el.innerHTML = valores.map((v, i) => `<label><input type="checkbox" value="${esc(v)}" checked> ${esc(rotulos ? rotulos[i] : v)} <small>${cont[v] || 0}</small></label>`).join("");
+}
+function preencher() {
+  chips($("f-status"), "status", STATUS.map((s) => s[0]), STATUS.map((s) => s[1]));
+  chips($("f-plat"), "plataforma", [...new Set(L.map((o) => o.plataforma))]);
+}
+const marcados = (id) => [...$(id).querySelectorAll("input:checked")].map((i) => i.value);
+
+function filtros() {
+  const q = semAcento($("f-busca").value.trim());
+  const sts = marcados("f-status"), plats = marcados("f-plat");
+  const vmin = $("f-vmin").value, vmax = $("f-vmax").value;
+  const soAbertas = $("f-abertas").checked;
+  return (o) => {
+    if (q && !semAcento(o.orgao + " " + o.objeto + " " + o.edital + " " + o.itens.map((i) => i.d).join(" ")).includes(q)) return false;
+    if (!sts.includes(o.status) || !plats.includes(o.plataforma)) return false;
+    if (vmin && o.valor < +vmin) return false;
+    if (vmax && o.valor > +vmax) return false;
+    if (soAbertas && !aberta(o)) return false;
+    return true;
+  };
+}
+
+function placar() {
+  const ab = L.filter(aberta), ok = ab.filter((o) => o.status === "entra");
+  const lucro = ok.reduce((s, o) => s + o.lucro, 0);
+  const caixa = ok.reduce((s, o) => s + invest(o) + (o.frete || 0), 0);
+  const prox = ok.slice().sort((a, b) => a.enc.localeCompare(b.enc))[0];
+  $("placar").innerHTML = `
+    <div class="num"><span>Abertas em Jundiaí</span><b>${ab.length}</b><small>${din(ab.reduce((s, o) => s + o.valor, 0))} de valor estimado</small></div>
+    <div class="num ok"><span>Entram na regra</span><b>${ok.length}</b><small>${ok.reduce((s, o) => s + o.n_cotar, 0)} itens a cotar${prox ? " · a próxima fecha " + fmtQuando(prox) : ""}</small></div>
+    <div class="num ok"><span>Lucro no teto (com frete)</span><b>${din(lucro)}</b><small>margem mínima de ${pct(MARGEM)} por item</small></div>
+    <div class="num caixa"><span>Dinheiro para comprar</span><b>${din(caixa)}</b><small>custo dos itens a cotar + frete estimado</small></div>`;
+}
+
+const ORDEM = {
+  prazo: (a, b) => a.enc.localeCompare(b.enc) || (b.lucro - a.lucro),
+  lucro: (a, b) => b.lucro - a.lucro || a.enc.localeCompare(b.enc),
+  maior: (a, b) => b.valor - a.valor,
+  menor: (a, b) => a.valor - b.valor,
+};
+function curto(t) { t = String(t || "Documento").trim(); return t.length > 38 ? t.slice(0, 36) + "…" : t; }
+
+function tabela(o) {
+  if (!o.itens.length) return "";
+  const cls = { "Cotar": "cotar", "Ver TR": "vertr" };
+  return `<div class="tab-itens"><table><thead><tr><th>Item</th><th>Descrição</th><th>Qtd.</th><th>Teto unit.</th><th>Cotar?</th><th>Custo unit.</th><th>Frete unit.</th><th>Preço mínimo</th><th>Margem no teto</th><th>Fornecedor</th></tr></thead><tbody>
+  ${o.itens.map((i) => {
+    const ent = i.custo == null ? null : i.custo + (i.fu || 0);
+    const mg = ent == null ? null : 1 - ent / i.teto;
+    const forn = i.link ? `<a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.forn)}</a>` : esc(i.forn);
+    return `<tr class="${cls[i.cotar] || "nao"}"><td class="n">${esc(i.n)}</td><td>${esc(i.d)}</td><td class="n">${qtd(i.q)}</td><td class="n">${din(i.teto)}</td><td>${esc(i.cotar)}</td><td class="n">${din(i.custo)}</td><td class="n">${i.fu ? din(i.fu) : "—"}</td><td class="n pm">${din(i.pmin)}</td><td class="n">${pct(mg)}</td><td>${forn}${i.obs ? `<small>${esc(i.obs)}</small>` : ""}</td></tr>`;
+  }).join("")}
+  </tbody></table></div>`;
+}
+
+function ficha(o) {
+  const [ptxt, pcls] = prazoTxt(o);
+  const tags = [`<span class="s-${o.status}">${ROT[o.status]}</span>`, `<span>${esc(o.plataforma)}</span>`, `<span>${o.n_itens} ${o.n_itens === 1 ? "item" : "itens"}</span>`];
+  if (o.n_cotar) tags.push(`<span>${o.n_cotar} a cotar</span>`);
+  const edital = o.docs.filter((x) => x.tipo === "Edital"), tr = o.docs.filter((x) => x.tipo === "TR"), anexos = o.docs.filter((x) => x.tipo === "Anexo");
+  const bt = (x, cls, rot) => `<a class="bt ${cls}" href="${esc(x.url)}" target="_blank" rel="noopener" title="${esc(x.titulo)}"><i>${rot}</i>${esc(curto(x.titulo))}</a>`;
+  const docs = [...edital.map((x) => bt(x, "", "AVISO")), ...tr.map((x) => bt(x, "tr", "TR")), ...anexos.map((x) => bt(x, "", "ANEXO"))].join("");
+  const itens = tabela(o);
+  const mais = itens ? `<details class="mais"${o.status === "entra" ? "" : ""}><summary>Itens, custos e preço mínimo de lance</summary>${itens}</details>` : "";
+  const lucro = o.status === "entra" ? `<div class="lucro">${din(o.lucro)}<small>lucro no teto · ${pct(o.margem)}</small></div>` : "";
+  return `<article class="ficha ${o.status}">
+    <div>
+      <div class="onde">Jundiaí/SP <small>· ${esc(o.edital)}</small></div>
+      <div class="orgao">${esc(o.orgao)}</div>
+      <p class="objeto">${esc(o.objeto)}</p>
+      ${o.nota ? `<p class="nota-f">${esc(o.nota)}</p>` : ""}
+      <div class="etq">${tags.join("")}</div>
+    </div>
+    <div class="lado-ficha">
+      <div class="valor">${din(o.valor)}<small>valor estimado</small></div>
+      ${lucro}
+      <div class="prazo ${pcls}">${ptxt}</div>
+      <div class="quando">${fmtQuando(o)}</div>
+    </div>
+    <div class="docs"><a class="bt pncp" href="${esc(o.pncp)}" target="_blank" rel="noopener"><i>PNCP</i>Página da licitação</a>${docs}</div>
+    ${mais}
+  </article>`;
+}
+
+function aplicar() {
+  placar();
+  const lista = L.filter(filtros()).sort(ORDEM[$("f-ordem").value] || ORDEM.prazo);
+  const nOk = lista.filter((o) => o.status === "entra").length;
+  $("conta").innerHTML = `${lista.length} ${lista.length === 1 ? "dispensa" : "dispensas"} <small>${nOk} entram na regra</small>`;
+  $("lista").innerHTML = lista.length ? lista.map(ficha).join("") : `<div class="vazio">Nenhuma dispensa com esses filtros.</div>`;
+  salvar();
+}
+
+const IDS = ["f-busca", "f-vmin", "f-vmax", "f-abertas", "f-ordem"];
+function salvar() { try { localStorage.setItem("jundiai-filtros", JSON.stringify(Object.fromEntries(IDS.map((id) => [id, $(id).type === "checkbox" ? $(id).checked : $(id).value])))); } catch (e) {} }
+function restaurar() { try { const s = JSON.parse(localStorage.getItem("jundiai-filtros") || "{}"); IDS.forEach((id) => { if (id in s) { if ($(id).type === "checkbox") $(id).checked = s[id]; else $(id).value = s[id]; } }); } catch (e) {} }
+
+document.addEventListener("input", (ev) => { if (ev.target.closest(".filtros") || ev.target.id === "f-ordem") aplicar(); });
+$("limpar").addEventListener("click", () => {
+  $("f-busca").value = ""; $("f-vmin").value = ""; $("f-vmax").value = ""; $("f-abertas").checked = true;
+  document.querySelectorAll(".chips input").forEach((i) => { i.checked = true; }); aplicar();
+});
+if (matchMedia("(max-width: 860px)").matches) $("painel").open = false;
+carregar();
+</script>
+</body>
+</html>
