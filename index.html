@@ -163,6 +163,11 @@ details.mais summary { cursor: pointer; font-size: 0.88rem; font-weight: 600; co
 .tab-itens table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
 .tab-itens th, .tab-itens td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--linha); vertical-align: top; }
 .tab-itens th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--tinta-2); }
+.tab-itens .me { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 4px; font-size: 0.7rem; font-weight: 700; color: var(--pinho); background: var(--pinho-claro); white-space: nowrap; }
+.entrega { margin: 8px 0 0; padding: 8px 10px; border-left: 3px solid var(--pinho); background: var(--ficha); font-size: 0.86rem; }
+.entrega b { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--tinta-2); }
+.entrega p { margin: 4px 0 0; }
+.entrega small { color: var(--tinta-2); }
 .tab-itens td.n { text-align: right; font-family: var(--f-num); font-variant-numeric: tabular-nums; white-space: nowrap; }
 @media (max-width: 560px) {
   .ficha { grid-template-columns: minmax(0, 1fr); }
@@ -423,8 +428,10 @@ function ficha(o) {
   if (o.itens.length) tags.push(`<span>${o.itens.length} ${o.itens.length === 1 ? "item" : "itens"}</span>`);
   const itens = o.itens.length ? `
     <div class="tab-itens"><table><thead><tr><th>Item</th><th>Descrição</th><th>Qtd.</th><th>Unid.</th><th>Preço máx. unit.</th><th>Preço máx. total</th></tr></thead><tbody>
-    ${o.itens.map((i) => `<tr><td class="n">${esc(i.n)}</td><td>${esc(i.d)}</td><td class="n">${qtd(i.q)}</td><td>${esc(i.u)}</td><td class="n">${din(i.vu)}</td><td class="n">${din(i.vt)}</td></tr>`).join("")}
+    ${o.itens.map((i) => `<tr><td class="n">${esc(i.n)}</td><td>${esc(i.d)}${i.b ? `<span class="me" title="${esc(i.b)}">ME/EPP</span>` : ""}</td><td class="n">${qtd(i.q)}</td><td>${esc(i.u)}</td><td class="n">${din(i.vu)}</td><td class="n">${din(i.vt)}</td></tr>`).join("")}
     </tbody></table></div>` : "";
+  const ent = [].concat(o.entrega || []);
+  const entrega = ent.length ? `<div class="entrega"><b>Entrega (trecho do edital/TR)</b>${ent.map((e) => `<p>${esc(e.t)} <small>· ${esc(e.doc)}</small></p>`).join("")}<p><small>Leitura automática: confira no documento.</small></p></div>` : "";
   const docs = o.docs || [];
   const edital = docs.filter((x) => x.tipo === "Edital"), tr = docs.filter((x) => x.tipo === "TR"), anexos = docs.filter((x) => x.tipo === "Anexo");
   const bt = (x, cls, rot) => `<a class="bt ${cls}" href="${esc(x.url)}" target="_blank" rel="noopener" title="${esc(x.titulo)}"><i>${rot}</i>${esc(curto(x.titulo))}</a>`;
@@ -433,8 +440,8 @@ function ficha(o) {
   if (!principais.length && extra.length) principais.push(bt(extra.shift(), "", "DOC"));
   const notaDocs = ehHist(o) ? "Edital e anexos na página do PNCP." : !docs.length ? "Edital e anexos na página do PNCP." : !tr.length ? "Termo de referência dentro do edital (anexo)." : "";
   o._docsHtml = principais.join("") + (notaDocs ? `<span class="nota-tr">${notaDocs}</span>` : "");
-  const resumo = [itens ? "Itens e preços máximos" : "", extra.length ? extra.length + (extra.length === 1 ? " documento a mais" : " documentos a mais") : ""].filter(Boolean).join(" · ");
-  const mais = resumo ? `<details class="mais"><summary>${resumo}</summary>${itens}${extra.length ? `<div class="outros">${extra.map((x) => bt(x, "", x.tipo === "TR" ? "TR" : x.tipo === "Edital" ? "EDITAL" : "ANEXO")).join("")}</div>` : ""}</details>` : "";
+  const resumo = [itens ? "Itens e preços máximos" : "", entrega ? "entrega" : "", extra.length ? extra.length + (extra.length === 1 ? " documento a mais" : " documentos a mais") : ""].filter(Boolean).join(" · ");
+  const mais = resumo ? `<details class="mais"><summary>${resumo}</summary>${entrega}${itens}${extra.length ? `<div class="outros">${extra.map((x) => bt(x, "", x.tipo === "TR" ? "TR" : x.tipo === "Edital" ? "EDITAL" : "ANEXO")).join("")}</div>` : ""}</details>` : "";
   const valorRot = ehHist(o) ? (o.hom != null ? `estimado · saiu por ${brl(o.hom)}` : "estimado · sem homologação") : "valor estimado";
   return `<article class="ficha${o.grupo === "alvo" ? " alvo" : ""}${ehHist(o) ? " hist" : ""}">
     <div>
